@@ -42,7 +42,7 @@ namespace MinisistemaCompras
                     Console.WriteLine("Selecciona la opcion:\n" +
                         "1. Visualizar productos\n" +
                         "2. Agregar Producto\n" +
-                        "3. Modificar producto\n" +
+                        "3. Modificar stock producto\n" +
                         "4. Eliminar producto\n" +
                         "5. Salir\n");
                     Console.Write("Opcion: ");
@@ -54,6 +54,9 @@ namespace MinisistemaCompras
                             break;
                         case 2:
                             AgregarProductoAdmin();
+                            break;
+                        case 3:
+                            ModificarStockProductoAdmin();
                             break;
                         case 5:
                             Console.WriteLine("Saliendo Admin...");
@@ -90,6 +93,19 @@ namespace MinisistemaCompras
             Producto producto = new Producto(IdProducto,Nombre,Precio,Stock);
             listaProductos.Add(producto);
             Console.WriteLine("\nProducto agregado correctamente!");          
+        }
+        public void ModificarStockProductoAdmin()
+        {
+            Console.WriteLine("\n----- MODIFICAR PRODUCTO -----");
+            Console.Write("Introduce el id del producto a buscar: ");
+            int buscarId = int.Parse(Console.ReadLine());
+            Producto productoModificar = listaProductos.Find(p=>p.IdProducto==buscarId);
+            Console.WriteLine($"El producto a modificar es: Id = {productoModificar.IdProducto} - Nombre producto: {productoModificar.Nombre} - Precio: {productoModificar.Precio} - Stock: {productoModificar.Stock}");
+            Console.Write("\nIntroduce el stock del producto: ");
+            int nuevoStock = int.Parse(Console.ReadLine());
+            productoModificar.Stock = nuevoStock;
+            Console.WriteLine("\nStock modificado correctamente!");
+
         }
     }
 }
