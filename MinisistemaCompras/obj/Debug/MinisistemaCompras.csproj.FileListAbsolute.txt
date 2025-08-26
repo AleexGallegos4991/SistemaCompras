@@ -5,3 +5,4 @@ C:\Users\alexg\OneDrive\Escritorio\MinisistemaCompras\MinisistemaCompras\obj\Deb
 C:\Users\alexg\OneDrive\Escritorio\MinisistemaCompras\MinisistemaCompras\obj\Debug\MinisistemaCompras.csproj.CoreCompileInputs.cache
 C:\Users\alexg\OneDrive\Escritorio\MinisistemaCompras\MinisistemaCompras\obj\Debug\MinisistemaCompras.exe
 C:\Users\alexg\OneDrive\Escritorio\MinisistemaCompras\MinisistemaCompras\obj\Debug\MinisistemaCompras.pdb
+C:\Users\alexg\OneDrive\Escritorio\MinisistemaCompras\MinisistemaCompras\obj\Debug\MinisistemaCompras.exe.config

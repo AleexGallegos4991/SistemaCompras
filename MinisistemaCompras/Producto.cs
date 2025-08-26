@@ -8,14 +8,17 @@ namespace MinisistemaCompras
 {
     public class Producto
     {
+        public int IdProducto { get; private set; }
         public string Nombre { get; set; }
         public double Precio { get; set; }
         public int Stock { get; set; }
-        List<Producto> listaProductos { get; set; }
+        List<Producto> listaProductos = new List<Producto>();
+        int contador = 0;
 
         public Producto() { }
-        public Producto(string nombre, double precio, int stock)
+        public Producto(int idProduto, string nombre, double precio, int stock)
         {
+            IdProducto = idProduto;
             Nombre = nombre;
             Precio = precio;
             Stock = stock;
@@ -46,6 +49,9 @@ namespace MinisistemaCompras
                     opcion = int.Parse(Console.ReadLine());
                     switch (opcion)
                     {
+                        case 1:
+                            VisualizarProductosAdmin();
+                            break;
                         case 2:
                             AgregarProductoAdmin();
                             break;
@@ -60,7 +66,14 @@ namespace MinisistemaCompras
             }
             else
             {
-                Console.WriteLine("Error: Introduce las ceredenciales correctamente.");
+                Console.WriteLine("Error: Introduce las credenciales correctamente.");
+            }
+        }
+        public void VisualizarProductosAdmin()
+        {
+            foreach (var producto in listaProductos)
+            {
+                Console.WriteLine($"Id = {producto.IdProducto} - Nombre producto: {producto.Nombre} - Precio: {producto.Precio} - Stock: {producto.Stock}");
             }
         }
         public void AgregarProductoAdmin()
@@ -72,10 +85,11 @@ namespace MinisistemaCompras
             Precio = double.Parse(Console.ReadLine());
             Console.Write("Introduce el stock del producto: ");
             Stock = int.Parse(Console.ReadLine());
-            Producto producto = new Producto(Nombre,Precio,Stock);
+            contador++;
+            IdProducto = contador;
+            Producto producto = new Producto(IdProducto,Nombre,Precio,Stock);
             listaProductos.Add(producto);
-            Console.WriteLine("\nProducto agregado correctamente!");
-            
+            Console.WriteLine("\nProducto agregado correctamente!");          
         }
     }
 }
