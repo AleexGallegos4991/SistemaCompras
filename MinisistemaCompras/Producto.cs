@@ -58,6 +58,9 @@ namespace MinisistemaCompras
                         case 3:
                             ModificarStockProductoAdmin();
                             break;
+                        case 4:
+                            ElimiarProductoAdmin();
+                            break;
                         case 5:
                             Console.WriteLine("Saliendo Admin...");
                             break;
@@ -97,7 +100,7 @@ namespace MinisistemaCompras
         public void ModificarStockProductoAdmin()
         {
             Console.WriteLine("\n----- MODIFICAR PRODUCTO -----");
-            Console.Write("Introduce el id del producto a buscar: ");
+            Console.Write("Introduce el id del producto a modificar: ");
             int buscarId = int.Parse(Console.ReadLine());
             Producto productoModificar = listaProductos.Find(p=>p.IdProducto==buscarId);
             Console.WriteLine($"El producto a modificar es: Id = {productoModificar.IdProducto} - Nombre producto: {productoModificar.Nombre} - Precio: {productoModificar.Precio} - Stock: {productoModificar.Stock}");
@@ -105,6 +108,17 @@ namespace MinisistemaCompras
             int nuevoStock = int.Parse(Console.ReadLine());
             productoModificar.Stock = nuevoStock;
             Console.WriteLine("\nStock modificado correctamente!");
+
+        }
+        public void ElimiarProductoAdmin()
+        {
+            Console.WriteLine("\n----- ELIMINAR PRODUCTO -----");
+            Console.Write("Introduce el id del producto a eliminar: ");
+            int buscarId = int.Parse(Console.ReadLine());
+            Producto productoEliminar = listaProductos.Find(p => p.IdProducto == buscarId);
+            Console.WriteLine($"El producto a eliminar es: Id = {productoEliminar.IdProducto} - Nombre producto: {productoEliminar.Nombre} - Precio: {productoEliminar.Precio} - Stock: {productoEliminar.Stock}");
+            listaProductos.RemoveAll(p => p.IdProducto == buscarId);
+            Console.WriteLine("\nProducto eliminado correctamente!");
 
         }
     }
