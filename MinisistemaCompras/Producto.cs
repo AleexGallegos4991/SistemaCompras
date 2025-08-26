@@ -1,0 +1,81 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MinisistemaCompras
+{
+    public class Producto
+    {
+        public string Nombre { get; set; }
+        public double Precio { get; set; }
+        public int Stock { get; set; }
+        List<Producto> listaProductos { get; set; }
+
+        public Producto() { }
+        public Producto(string nombre, double precio, int stock)
+        {
+            Nombre = nombre;
+            Precio = precio;
+            Stock = stock;
+        }
+
+        public void Administrador()
+        {
+            string usuarioAdmin;
+            string contraseñaAdmin;
+            int opcion = 0;
+            Console.WriteLine("\n----- LOGIN -----");
+            Console.Write("Introduce el usuario: ");
+            usuarioAdmin = Console.ReadLine();
+            Console.Write("Introduce la contraseña: ");
+            contraseñaAdmin = Console.ReadLine();
+            if (usuarioAdmin == "admin" && contraseñaAdmin == "root")
+            {
+                while (opcion != 5)
+                {
+                    Console.WriteLine("\n----- Bienvenido administrado -----");
+                    Console.WriteLine("Selecciona la opcion:\n" +
+                        "1. Visualizar productos\n" +
+                        "2. Agregar Producto\n" +
+                        "3. Modificar producto\n" +
+                        "4. Eliminar producto\n" +
+                        "5. Salir\n");
+                    Console.Write("Opcion: ");
+                    opcion = int.Parse(Console.ReadLine());
+                    switch (opcion)
+                    {
+                        case 2:
+                            AgregarProductoAdmin();
+                            break;
+                        case 5:
+                            Console.WriteLine("Saliendo Admin...");
+                            break;
+                        default:
+                            Console.WriteLine("Error: Opcion no existente.");
+                            break;
+                    }
+                }
+            }
+            else
+            {
+                Console.WriteLine("Error: Introduce las ceredenciales correctamente.");
+            }
+        }
+        public void AgregarProductoAdmin()
+        {
+            Console.WriteLine("\n----- AGREGAR PRODUCTO -----");
+            Console.Write("Introduce el nombre del producto: ");
+            Nombre = Console.ReadLine();
+            Console.Write("Introduce el precio del producto: ");
+            Precio = double.Parse(Console.ReadLine());
+            Console.Write("Introduce el stock del producto: ");
+            Stock = int.Parse(Console.ReadLine());
+            Producto producto = new Producto(Nombre,Precio,Stock);
+            listaProductos.Add(producto);
+            Console.WriteLine("\nProducto agregado correctamente!");
+            
+        }
+    }
+}

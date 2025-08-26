@@ -10,7 +10,8 @@ namespace MinisistemaCompras
     {
         static void Main(string[] args)
         {
-
+            Producto prodcuto = new Producto();
+            prodcuto.Administrador();
 
             Console.ReadKey();
         }

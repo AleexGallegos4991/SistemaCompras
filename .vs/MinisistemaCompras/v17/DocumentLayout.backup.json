@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\alexg\\OneDrive\\Escritorio\\MinisistemaCompras\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3F74AD9D-8127-4A76-85C4-F2562F66FB95}|MinisistemaCompras\\MinisistemaCompras.csproj|c:\\users\\alexg\\onedrive\\escritorio\\minisistemacompras\\minisistemacompras\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F74AD9D-8127-4A76-85C4-F2562F66FB95}|MinisistemaCompras\\MinisistemaCompras.csproj|solutionrelative:minisistemacompras\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3F74AD9D-8127-4A76-85C4-F2562F66FB95}|MinisistemaCompras\\MinisistemaCompras.csproj|c:\\users\\alexg\\onedrive\\escritorio\\minisistemacompras\\minisistemacompras\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3F74AD9D-8127-4A76-85C4-F2562F66FB95}|MinisistemaCompras\\MinisistemaCompras.csproj|solutionrelative:minisistemacompras\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -23,12 +27,25 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Producto.cs",
+              "DocumentMoniker": "C:\\Users\\alexg\\OneDrive\\Escritorio\\MinisistemaCompras\\MinisistemaCompras\\Producto.cs",
+              "RelativeDocumentMoniker": "MinisistemaCompras\\Producto.cs",
+              "ToolTip": "C:\\Users\\alexg\\OneDrive\\Escritorio\\MinisistemaCompras\\MinisistemaCompras\\Producto.cs",
+              "RelativeToolTip": "MinisistemaCompras\\Producto.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAADUAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T03:33:24.555Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\alexg\\OneDrive\\Escritorio\\MinisistemaCompras\\MinisistemaCompras\\Program.cs",
               "RelativeDocumentMoniker": "MinisistemaCompras\\Program.cs",
               "ToolTip": "C:\\Users\\alexg\\OneDrive\\Escritorio\\MinisistemaCompras\\MinisistemaCompras\\Program.cs",
               "RelativeToolTip": "MinisistemaCompras\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-26T03:31:02.1Z",
               "EditorCaption": ""
