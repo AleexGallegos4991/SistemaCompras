@@ -15,6 +15,9 @@ namespace MinisistemaCompras
         List<Producto> listaProductos = new List<Producto>();
         int contador = 0;
 
+        //Cliente
+        List<Producto> CarritoCompras = new List<Producto>();
+
         public Producto() { }
         public Producto(int idProduto, string nombre, double precio, int stock)
         {
@@ -50,7 +53,7 @@ namespace MinisistemaCompras
                     switch (opcion)
                     {
                         case 1:
-                            VisualizarProductosAdmin();
+                            VisualizarProductos();
                             break;
                         case 2:
                             AgregarProductoAdmin();
@@ -75,8 +78,9 @@ namespace MinisistemaCompras
                 Console.WriteLine("Error: Introduce las credenciales correctamente.");
             }
         }
-        public void VisualizarProductosAdmin()
+        public void VisualizarProductos()
         {
+            Console.WriteLine("\n----- LISTA PRODUCTOS -----");
             foreach (var producto in listaProductos)
             {
                 Console.WriteLine($"Id = {producto.IdProducto} - Nombre producto: {producto.Nombre} - Precio: {producto.Precio} - Stock: {producto.Stock}");
@@ -119,6 +123,45 @@ namespace MinisistemaCompras
             Console.WriteLine($"El producto a eliminar es: Id = {productoEliminar.IdProducto} - Nombre producto: {productoEliminar.Nombre} - Precio: {productoEliminar.Precio} - Stock: {productoEliminar.Stock}");
             listaProductos.RemoveAll(p => p.IdProducto == buscarId);
             Console.WriteLine("\nProducto eliminado correctamente!");
+
+        }
+
+        public void Cliente()
+        {
+            int opcionCliente = 0;
+            Console.WriteLine("\n----- Bienvenido Cliente -----");
+            while (opcionCliente != 5)
+            {
+                Console.WriteLine("Seleccione la opcion:\n" +
+                    "1. Ver stock de productos\n" +
+                    "2. Agregar producto al carrito\n" +
+                    "3. Quitar producto del carrito\n" +
+                    "4. Pagar productos" +
+                    "5. SALIR");
+                Console.Write("Opcion: ");
+                opcionCliente = Convert.ToInt32(Console.ReadLine());
+                switch (opcionCliente)
+                {
+                    case 1:
+                        VisualizarProductos();
+                        break;
+                    case 5:
+                        Console.WriteLine("Saliendo...");
+                        break;
+                    default:
+                        Console.WriteLine("Error: Seleccione correctamente una opcion");
+                        break;
+                }
+            }
+        }
+        public void AgregarProductosCarrito()
+        {
+            Console.WriteLine("\n----- Agregar producto carrito -----");
+            Console.Write("Introduce el id del producto: ");
+            int idProductoCarrito = int.Parse(Console.ReadLine());
+            Producto seleccionarProducto = listaProductos.Find(p=>p.IdProducto==idProductoCarrito);
+            CarritoCompras.Add(seleccionarProducto);
+            Console.WriteLine("\nProducto agregado correctamente!");
 
         }
     }
