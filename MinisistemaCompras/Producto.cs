@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,6 +15,7 @@ namespace MinisistemaCompras
         public int Stock { get; set; }
         List<Producto> listaProductos = new List<Producto>();
         int contador = 0;
+        string path = @"C:\Users\alexg\OneDrive\Documentos\carritoCompras.txt";
 
         //Cliente
         List<Producto> CarritoCompras = new List<Producto>();
@@ -129,9 +131,9 @@ namespace MinisistemaCompras
         public void Cliente()
         {
             int opcionCliente = 0;
-            Console.WriteLine("\n----- Bienvenido Cliente -----");
             while (opcionCliente != 5)
             {
+                Console.WriteLine("\n----- Bienvenido Cliente -----");
                 Console.WriteLine("Seleccione la opcion:\n" +
                     "1. Ver stock de productos\n" +
                     "2. Agregar producto al carrito\n" +
@@ -150,6 +152,9 @@ namespace MinisistemaCompras
                         break;
                     case 3:
                         QuitarProductoCarrito();
+                        break;
+                    case 4:
+                        PagarProductos();
                         break;
                     case 5:
                         Console.WriteLine("Saliendo...");
@@ -177,6 +182,21 @@ namespace MinisistemaCompras
             int idProductoCarrito = int.Parse(Console.ReadLine());
             CarritoCompras.RemoveAll(p=>p.IdProducto == idProductoCarrito);
             Console.WriteLine("\nProducto eliminado correctamente!");
+        }
+        public void PagarProductos()
+        {
+            using(StreamWriter sw = new StreamWriter(path))
+            {
+                foreach(Producto producto in CarritoCompras)
+                {
+                    sw.Write($"Producto: {producto.Nombre} - Precio: {producto.Precio}");
+                }
+                var totalPrecio = from carrito in CarritoCompras
+                                          select carrito.Precio;
+                double totalPagar = totalPrecio.Sum();
+                string pagar = $"\nEl total a pagar es: ${totalPagar}";
+                sw.WriteLine(pagar);
+            }
         }
     }
 }
