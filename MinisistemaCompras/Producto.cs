@@ -145,6 +145,12 @@ namespace MinisistemaCompras
                     case 1:
                         VisualizarProductos();
                         break;
+                    case 2:
+                        AgregarProductosCarrito();
+                        break;
+                    case 3:
+                        QuitarProductoCarrito();
+                        break;
                     case 5:
                         Console.WriteLine("Saliendo...");
                         break;
@@ -163,6 +169,14 @@ namespace MinisistemaCompras
             CarritoCompras.Add(seleccionarProducto);
             Console.WriteLine("\nProducto agregado correctamente!");
 
+        }
+        public void QuitarProductoCarrito()
+        {
+            Console.WriteLine("\n----- Quitar producto carrito -----");
+            Console.Write("Introduce el id del producto: ");
+            int idProductoCarrito = int.Parse(Console.ReadLine());
+            CarritoCompras.RemoveAll(p=>p.IdProducto == idProductoCarrito);
+            Console.WriteLine("\nProducto eliminado correctamente!");
         }
     }
 }
