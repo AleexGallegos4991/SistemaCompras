@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MinisistemaCompras
 {
@@ -10,9 +6,21 @@ namespace MinisistemaCompras
     {
         static void Main(string[] args)
         {
-            Producto prodcuto = new Producto();
-            prodcuto.Cliente();
-
+            bool ciclo = true;
+            while (ciclo)
+            {
+                try
+                {
+                    Producto prodcuto = new Producto();
+                    prodcuto.MenuPrincipal();
+                    ciclo = false;
+                    Console.WriteLine("Saliendo Sistema...");
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"ERROR: {e}");
+                }
+            }
             Console.ReadKey();
         }
     }

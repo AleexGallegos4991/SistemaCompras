@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MinisistemaCompras
 {
@@ -28,7 +26,34 @@ namespace MinisistemaCompras
             Precio = precio;
             Stock = stock;
         }
-
+        public void MenuPrincipal()
+        {
+            int opcion = 0;
+            while (opcion != 3)
+            {
+                Console.WriteLine("\nBienvenido a Mini Sistema de compras!");
+                Console.WriteLine("Selecciona una opcion:\n" +
+                    "1.Administrador\n" +
+                    "2.Cliente\n" +
+                    "3.SALIR");
+                Console.Write("Opcion: ");
+                opcion = int.Parse(Console.ReadLine());
+                switch (opcion)
+                {
+                    case 1:
+                        Administrador();
+                        break;
+                    case 2:
+                        Cliente(); 
+                        break;
+                    case 3:
+                        break;
+                    default:
+                        Console.WriteLine("Error: Seleccione la opcion correcta!");
+                        break;
+                }
+            }
+        }
         public void Administrador()
         {
             string usuarioAdmin;
@@ -68,6 +93,7 @@ namespace MinisistemaCompras
                             break;
                         case 5:
                             Console.WriteLine("Saliendo Admin...");
+                            MenuPrincipal();
                             break;
                         default:
                             Console.WriteLine("Error: Opcion no existente.");
@@ -131,15 +157,16 @@ namespace MinisistemaCompras
         public void Cliente()
         {
             int opcionCliente = 0;
-            while (opcionCliente != 5)
+            while (opcionCliente != 6)
             {
                 Console.WriteLine("\n----- Bienvenido Cliente -----");
                 Console.WriteLine("Seleccione la opcion:\n" +
                     "1. Ver stock de productos\n" +
                     "2. Agregar producto al carrito\n" +
                     "3. Quitar producto del carrito\n" +
-                    "4. Pagar productos" +
-                    "5. SALIR");
+                    "4. Ver carrito\n" +
+                    "5. Pagar productos\n" +
+                    "6. SALIR");
                 Console.Write("Opcion: ");
                 opcionCliente = Convert.ToInt32(Console.ReadLine());
                 switch (opcionCliente)
@@ -154,10 +181,14 @@ namespace MinisistemaCompras
                         QuitarProductoCarrito();
                         break;
                     case 4:
-                        PagarProductos();
+                        VerCarritoCompras();
                         break;
                     case 5:
+                        PagarProductos();
+                        break;
+                    case 6:
                         Console.WriteLine("Saliendo...");
+                        MenuPrincipal();
                         break;
                     default:
                         Console.WriteLine("Error: Seleccione correctamente una opcion");
@@ -183,13 +214,20 @@ namespace MinisistemaCompras
             CarritoCompras.RemoveAll(p=>p.IdProducto == idProductoCarrito);
             Console.WriteLine("\nProducto eliminado correctamente!");
         }
+        public void VerCarritoCompras()
+        {
+            foreach (var producto in CarritoCompras)
+            {
+                Console.WriteLine($"Producto: {producto.Nombre} - Precio: {producto.Precio}");
+            }
+        }
         public void PagarProductos()
         {
             using(StreamWriter sw = new StreamWriter(path))
             {
                 foreach(Producto producto in CarritoCompras)
                 {
-                    sw.Write($"Producto: {producto.Nombre} - Precio: {producto.Precio}");
+                    sw.WriteLine($"Producto: {producto.Nombre} - Precio: {producto.Precio}");
                 }
                 var totalPrecio = from carrito in CarritoCompras
                                           select carrito.Precio;
